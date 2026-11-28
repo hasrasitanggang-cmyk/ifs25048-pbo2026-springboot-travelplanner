@@ -1,0 +1,1 @@
+Stage 12A: extract into project root. Overwrites four Stage 11 views and stylesheet; adds TripView, TripFormDialog, TripAiDialog. Run mvnw.cmd clean test, then mvnw.cmd spring-boot:run. Root route / requires login. Image upload and image zoom deferred to Stage 12B. AI requires valid API config; tests do not verify real service. No database schema changes.

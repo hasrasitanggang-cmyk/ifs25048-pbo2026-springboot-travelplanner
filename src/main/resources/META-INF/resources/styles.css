@@ -1,0 +1,194 @@
+/* Green Explorer Travel Studio — Stage 11 foundations */
+html {
+  --lumo-primary-color: #19794a;
+  --lumo-primary-text-color: #185c39;
+  --lumo-primary-contrast-color: #ffffff;
+  --lumo-base-color: #f4f8f1;
+  --lumo-body-text-color: #18382a;
+  --lumo-border-radius-m: 12px;
+  --ge-forest: #123f2c;
+  --ge-emerald: #19794a;
+  --ge-sage: #e8f5e8;
+  --ge-canvas: #f4f8f1;
+  --ge-ink: #18382a;
+  --ge-muted: #718477;
+  background: var(--ge-canvas);
+}
+body { background: var(--ge-canvas); color: var(--ge-ink); }
+vaadin-button:not([disabled]), a, vaadin-drawer-toggle { cursor: pointer; }
+vaadin-button[disabled] { cursor: not-allowed; }
+
+.ge-auth-page { background: var(--ge-canvas); min-height: 100vh; }
+.ge-auth-shell { min-height: 100vh; gap: 0; }
+.ge-auth-visual {
+  width: 50%; min-height: 100vh; position: relative; overflow: hidden;
+  display: flex; align-items: stretch; justify-content: center; color: #fff;
+  background: radial-gradient(circle at 78% 18%, #387b53 0, transparent 27%),
+    radial-gradient(circle at 12% 88%, #275c3e 0, transparent 34%),
+    linear-gradient(145deg, #123f2c 0%, #0d3023 58%, #09261c 100%);
+}
+.ge-auth-visual::before, .ge-auth-visual::after {
+  content: ""; position: absolute; border: 1px solid rgba(220,239,216,.17);
+  border-radius: 50%; pointer-events: none;
+}
+.ge-auth-visual::before { width: 520px; height: 520px; right: -190px; top: -190px; }
+.ge-auth-visual::after { width: 380px; height: 380px; right: -120px; top: -120px; }
+.ge-auth-visual-register { background: radial-gradient(circle at 82% 82%, #3d7951 0, transparent 28%),
+  linear-gradient(150deg, #174832 0%, #0c2f22 70%, #09261c 100%); }
+.ge-auth-visual-content {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  justify-content: center; width: min(100%, 650px); padding: clamp(2rem, 6vw, 5.5rem);
+}
+.ge-auth-brand { color: #e5f2dc; font-size: .9rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 5rem; }
+.ge-auth-eyebrow, .ge-form-eyebrow { color: #a8d2ad; font-size: .72rem; font-weight: 800; letter-spacing: .18em; }
+.ge-auth-hero-title {
+  color: #fff; font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.03;
+  white-space: pre-line; max-width: 620px; margin: 1.2rem 0;
+}
+.ge-auth-hero-copy { color: #d2e4d1; font-size: 1.08rem; line-height: 1.75; max-width: 440px; }
+.ge-auth-feature { display: flex; flex-direction: column; gap: .9rem; margin-top: 4rem; color: #bdd8bd; font-size: .68rem; font-weight: 700; letter-spacing: .13em; }
+.ge-auth-side-note { color: #c6dfc6; margin-top: 3.5rem; font-size: .7rem; letter-spacing: .16em; font-weight: 700; }
+.ge-auth-panel { width: 50%; min-height: 100vh; background: #f8faf6; padding: clamp(1.5rem, 5vw, 4.5rem); }
+.ge-auth-form { width: 100%; }
+.ge-form-eyebrow { color: var(--ge-emerald); }
+.ge-form-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.12; color: var(--ge-ink); margin: .8rem 0 .2rem; }
+.ge-form-copy { color: var(--ge-muted); line-height: 1.65; margin: 0 0 1rem; }
+.ge-input { --lumo-border-radius-m: 10px; }
+.ge-primary-button { min-height: 3.2rem; border-radius: 11px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 8px 20px rgba(25,121,74,.14); }
+.ge-auth-footer { flex-wrap: wrap; color: var(--ge-muted); font-size: .9rem; margin-top: .5rem; }
+.ge-text-link { color: var(--ge-emerald); font-weight: 800; text-decoration: none; }
+.ge-text-link:hover { text-decoration: underline; }
+.ge-privacy-note { color: #8a998d; font-size: .76rem; margin-top: 1.2rem; }
+
+.ge-app-layout { min-height: 100vh; background: var(--ge-canvas); }
+vaadin-app-layout.ge-app-layout::part(navbar) { background: #fbfdf9; border-bottom: 1px solid #e1ebdf; min-height: 4.5rem; }
+vaadin-app-layout.ge-app-layout::part(drawer) { background: var(--ge-forest); border: 0; }
+.ge-navbar-brand { color: var(--ge-forest); font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; margin: 0; }
+.ge-navbar-brand-group { gap: .8rem; }
+.ge-navbar-kicker { color: #809283; font-size: .65rem; font-weight: 800; letter-spacing: .15em; border-left: 1px solid #d9e5d8; padding-left: .8rem; }
+.ge-navbar-avatar { --vaadin-avatar-background: #dcebd9; --vaadin-avatar-text-color: #185c39; }
+.ge-logout-button { color: #42644e; font-weight: 700; }
+.ge-drawer-content { background: var(--ge-forest); color: #e7f1e4; min-height: 100%; box-sizing: border-box; }
+.ge-drawer-eyebrow { color: #a7c9a9; font-size: .65rem; font-weight: 800; letter-spacing: .16em; }
+.ge-drawer-divider { height: 1px; background: rgba(225,241,221,.18); width: 100%; margin: .25rem 0 .75rem; }
+.ge-drawer-link { display: block; border-radius: 10px; color: #f4faf0; padding: .8rem .9rem; text-decoration: none; font-weight: 700; }
+.ge-drawer-link:hover, .ge-drawer-link-active { background: rgba(232,245,232,.14); color: #fff; }
+.ge-drawer-section-gap { margin-top: 1.2rem; }
+.ge-drawer-coming-soon { color: #91ad96; padding: .55rem .9rem; font-size: .88rem; }
+.ge-drawer-spacer { flex: 1; min-height: 3rem; }
+.ge-drawer-footer { color: #a7c9a9; font-size: .62rem; font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
+
+.ge-profile-page { box-sizing: border-box; }
+.ge-profile-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--ge-ink); margin: 0; }
+.ge-profile-subtitle, .ge-muted-text { color: var(--ge-muted); line-height: 1.6; }
+.ge-profile-card { background: #fff; border: 1px solid #e0ebde; border-radius: 18px; box-shadow: 0 12px 32px rgba(18,63,44,.045); overflow: hidden; }
+.ge-profile-identity { gap: 1rem; padding-bottom: .7rem; border-bottom: 1px solid #edf2eb; }
+.ge-profile-avatar { --vaadin-avatar-background: #dcebd9; --vaadin-avatar-text-color: #185c39; width: 3.5rem; height: 3.5rem; }
+.ge-card-title { color: var(--ge-ink); font-family: Georgia, "Times New Roman", serif; margin: 0; }
+.ge-inline-button { width: fit-content; min-width: 12rem; }
+
+@media (max-width: 820px) {
+  .ge-auth-visual { width: 42%; }
+  .ge-auth-panel { width: 58%; padding: 1.5rem; }
+  .ge-auth-brand { margin-bottom: 3rem; }
+  .ge-auth-hero-title { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+}
+@media (max-width: 640px) {
+  .ge-auth-visual { display: none; }
+  .ge-auth-panel { width: 100%; min-height: 100vh; padding: 1.25rem; }
+  .ge-navbar-kicker { display: none; }
+  .ge-profile-page { padding: 1rem; }
+  .ge-inline-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Stage 12: Aura-compatible action colors and journey workspace */
+vaadin-button.ge-primary-button { background: #19794a; color: #fff; }
+vaadin-button.ge-primary-button:hover:not([disabled]) { background: #125e39; }
+.ge-drawer-link[highlight] { background: rgba(232,245,232,.14); color: #fff; }
+.ge-profile-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:1.2rem; width:100%; align-items:start; }
+.ge-trip-page { box-sizing:border-box; max-width:1440px; margin:0 auto; padding:clamp(1rem,3vw,3rem); gap:1.2rem; background:var(--ge-canvas); }
+.ge-trip-hero { width:100%; box-sizing:border-box; padding:clamp(1.5rem,4vw,3rem); border-radius:24px; background:radial-gradient(ellipse at 95% 20%,#3c7850 0,transparent 60%),linear-gradient(135deg,#123f2c,#1b573b); color:#fff; box-shadow:0 12px 32px #123f2c22; }
+.ge-trip-heading { font:700 clamp(2rem,4vw,3.8rem)/1.08 Georgia,serif; color:#fff; margin:.7rem 0; }
+.ge-hero-eyebrow { color:#d0e6a9; font-size:.75rem; font-weight:800; letter-spacing:.16em; }
+.ge-trip-hero p { color:#e4f0e5; max-width:650px; }
+.ge-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.ge-hero-secondary { background:#f4f8f1; color:#123f2c; font-weight:700; }
+.ge-stat-grid { display:grid; width:100%; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:.8rem; }
+.ge-stat { padding:1.05rem; border:1px solid #dce8d9; background:#fff; border-radius:16px; min-width:0; }
+.ge-stat-label { color:#49715a; font-size:.72rem; letter-spacing:.08em; font-weight:800; }
+.ge-stat-value { font:700 clamp(1.1rem,2vw,1.6rem) Georgia,serif; color:#123f2c; overflow-wrap:anywhere; margin:.4rem 0; }
+.ge-trip-controls { display:grid; grid-template-columns:2fr 1fr 1fr auto; align-items:end; gap:.8rem; width:100%; }
+.ge-journey-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; width:100%; }
+.ge-journey-card { background:#fff; border:1px solid #dce8d9; border-radius:18px; overflow:hidden; box-shadow:0 8px 25px #123f2c0a; transition:transform .2s; }
+.ge-journey-card:hover { transform:translateY(-3px); }
+.ge-trip-banner { min-height:135px; padding:1rem; box-sizing:border-box; background:linear-gradient(135deg,#123f2c,#417c54); color:#fff; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; }
+.ge-style-budget { background:linear-gradient(135deg,#315e38,#7c9552); }
+.ge-style-adventure { background:linear-gradient(135deg,#143f41,#267a73); }
+.ge-trip-status { font-size:.75rem; background:#ffffff28; color:#fff; border-radius:20px; padding:.3rem .6rem; }
+.ge-trip-name { margin:0; color:#fff; font:700 1.65rem Georgia,serif; overflow-wrap:anywhere; }
+.ge-trip-card-body { padding:1rem; display:flex; flex-direction:column; gap:.6rem; }
+.ge-trip-snippet { margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; color:var(--ge-muted); }
+.ge-empty { border:1px dashed #a9c0a7; border-radius:18px; padding:2rem; text-align:center; background:#fff; }
+.ge-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+.ge-trip-form { display:flex; flex-direction:column; gap:.6rem; width:100%; }
+.ge-danger { color:#b42318; }
+@media(max-width:760px) { .ge-trip-controls {grid-template-columns:1fr 1fr;} .ge-form-grid {grid-template-columns:1fr;} }
+@media(max-width:480px) { .ge-trip-controls {grid-template-columns:1fr;} }
+@media(prefers-reduced-motion:reduce) { .ge-journey-card {transition:none;} }
+
+/* Stage 12B: image covers and preview */
+.ge-journey-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));}
+.ge-trip-banner.ge-has-cover {position:relative; min-height:220px; isolation:isolate; overflow:hidden; justify-content:space-between;}
+.ge-cover-image {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;}
+.ge-has-cover::after {content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0a241dda,transparent 80%); z-index:-1;}
+.ge-cover-preview {background:#fff; color:#123f2c; align-self:flex-end;}
+.ge-detail-photo {width:100%; max-height:340px; object-fit:cover; border-radius:12px;}
+.ge-image-viewport {overflow:auto; max-height:65vh; width:100%; background:#eaf0e8; border-radius:12px;}
+.ge-avatar-photo {width:64px; height:64px; object-fit:cover; border-radius:50%; display:block;}
+vaadin-button.ge-avatar-button {background:transparent; padding:0; width:68px; height:68px;}
+
+/* Stage 13A: read-only administration */
+.ge-admin-hero { width:100%; box-sizing:border-box; background:linear-gradient(120deg,#123f2c,#32674d); color:#fff; border-radius:20px; padding:clamp(1.4rem,3vw,2.5rem); }
+.ge-admin-hero h2 { color:#fff; font:700 clamp(1.7rem,4vw,2.8rem) Georgia,serif; margin:.65rem 0; }
+.ge-admin-hero p { color:#dcebdd; margin:0; }
+.ge-admin-panel { width:100%; box-sizing:border-box; display:grid; gap:.9rem; padding:1rem; border:1px solid #dce8d9; background:#fff; border-radius:16px; }
+
+/* Stage 13B: travel calendar */
+.ge-calendar-next { box-sizing:border-box; width:100%; padding:1.25rem 1.5rem; border-radius:18px; color:#fff; background:linear-gradient(125deg,#123f2c,#38754d); }
+.ge-calendar-next h2,.ge-calendar-next h3 { color:#fff; font-family:Georgia,serif; margin:.35rem 0; }
+.ge-calendar-next p { color:#e2eddb; margin:.4rem 0 .7rem; }
+.ge-calendar-split { display:grid; width:100%; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.ge-calendar-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+.ge-calendar-controls h3 { min-width:130px; text-align:center; }
+.ge-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(2px,.7vw,8px); }
+.ge-calendar-weekday { text-align:center; color:#49715a; font-size:.78rem; font-weight:700; padding:.3rem 0; }
+vaadin-button.ge-calendar-day { width:100%; min-width:0; margin:0; padding:0; height:clamp(34px,5vw,58px); background:#f3f7f0; color:#123f2c; border-radius:10px; }
+vaadin-button.ge-calendar-day.ge-calendar-has-trip { background:#cce5b9; font-weight:800; color:#164a2d; }
+vaadin-button.ge-calendar-day.ge-calendar-today { outline:2px solid #19794a; outline-offset:-2px; }
+vaadin-button.ge-calendar-day.ge-calendar-selected { background:#165c38; color:#fff; }
+vaadin-button.ge-calendar-day:focus-visible { outline:3px solid #b28a24; outline-offset:2px; }
+.ge-calendar-legend { display:flex; flex-wrap:wrap; gap:.6rem 1rem; color:#49715a; font-size:.73rem; }
+.ge-calendar-agenda-item { display:grid; gap:.5rem; padding:1rem; background:#f3f7f0; border-radius:12px; }
+.ge-calendar-agenda-item h4 { margin:0; color:#123f2c; }
+@media(max-width:900px) { .ge-calendar-split {grid-template-columns:1fr;} }
+
+/* Stage 13C: estimated budget studio */
+.ge-budget-controls {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1rem; width:100%;}
+.ge-budget-label {display:flex; justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; color:#123f2c; font-weight:600;}
+.ge-budget-track {height:14px; border-radius:999px; background:#e5ede2; overflow:hidden;}
+.ge-budget-fill {height:100%; border-radius:999px; background:#246646;}
+.ge-budget-budget {background:#65954d;}
+.ge-budget-relaxed {background:#246646;}
+.ge-budget-adventure {background:#267a73;}
+
+/* Stage 13D: packing checklist */
+.ge-packing-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+.ge-packing-count {color:#246646;font-weight:700;}
+.ge-packing-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.6rem;}
+vaadin-checkbox.ge-packing-item {padding:.65rem .9rem;border:1px solid #dce8d9;border-radius:10px;background:#f3f7f0;overflow-wrap:anywhere;}
+vaadin-checkbox.ge-packing-item[checked] {background:#dcebd4;}
+vaadin-progress-bar.ge-packing-progress {--lumo-primary-color:#246646;--vaadin-progress-bar-value-background:#246646;}

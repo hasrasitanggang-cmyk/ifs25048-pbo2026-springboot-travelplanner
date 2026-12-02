@@ -27,7 +27,7 @@ import java.util.concurrent.Executor;
 @Route(value = "", layout = MainLayout.class)
 @RouteAlias(value = "trips", layout = MainLayout.class)
 @PageTitle("Your journeys | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class TripView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthSession auth;
     private final TripUseCase trips;
@@ -44,6 +44,9 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
     private final H2 greeting = new H2("Every journey starts somewhere.");
     private final Span count = new Span();
     private final Button viewToggle = new Button("Table view");
+    private final Div statusFilters = new Div();
+    private final java.util.Map<String, Button> statusButtons = new java.util.LinkedHashMap<>();
+    private String selectedStatus = "All";
     private boolean tableMode;
     private boolean ready;
 
@@ -58,8 +61,25 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
         Paragraph intro = new Paragraph("Dream up a destination, build your itinerary, and travel with intention.");
         Button generate = primary("Generate with AI", () -> new TripAiDialog(auth, ai, trips, executor, this::refresh).open());
         Button manual = new Button("+ New journey", e -> edit(null)); manual.addClassName("ge-hero-secondary");
-        Div actions = new Div(generate, manual); actions.addClassName("ge-actions");
-        hero.add(eyebrow, greeting, intro, actions);
+        Button replay = new Button("Replay animation", e -> getElement().executeJs(
+            "if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; " +
+            "this.classList.add('ge-motion-reset'); void this.offsetWidth; " +
+            "this.classList.remove('ge-motion-reset');"));
+        replay.addClassName("ge-motion-replay");
+        replay.getElement().setAttribute("title", "Motion v3 - replay dashboard animations (respects reduced motion)");
+        Div actions = new Div(generate, manual, replay); actions.addClassName("ge-actions");
+        Div heroCopy = new Div(eyebrow, greeting, intro, actions);
+        heroCopy.addClassName("ge-v2-hero-copy");
+        Div stamp = new Div(new Span("G / E"), new Span("EXPLORE BEYOND"), new Span("PLAN  /  PACK  /  GO"));
+        stamp.addClassName("ge-v2-stamp");
+        stamp.getElement().setAttribute("aria-hidden", "true");
+        hero.add(heroCopy, stamp);
+        hero.addClassName("ge-v2-hero");
+        Div quick = new Div(
+            shortcut("01", "Travel calendar", "Find your next departure", () -> UI.getCurrent().navigate(TravelCalendarView.class)),
+            shortcut("02", "Budget studio", "Make every rupiah count", () -> UI.getCurrent().navigate(BudgetView.class)),
+            shortcut("03", "Packing checklist", "Get ready for your trip", () -> UI.getCurrent().navigate(PackingView.class)));
+        quick.addClassName("ge-v2-quick-grid");
         stats.addClassName("ge-stat-grid");
         countdown.addClassName("ge-calendar-next");
         search.setPlaceholder("Search destination..."); search.setLabel("Destination"); search.setClearButtonVisible(true);
@@ -71,8 +91,33 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
         viewToggle.addClickListener(e -> {tableMode = !tableMode; viewToggle.setText(tableMode ? "Card view" : "Table view"); refresh();});
         Div controls = new Div(search, filter, sort, viewToggle); controls.addClassName("ge-trip-controls");
         H2 title = new H2("My journeys"); title.addClassName("ge-card-title");
+        statusFilters.addClassName("ge-v2-filters");
+        for (String label : List.of("All", "Upcoming", "Ongoing", "Completed")) {
+            Button chip = new Button(label, e -> { selectedStatus = label; syncStatus(); refresh(); });
+            chip.addClassName("ge-v2-chip"); statusButtons.put(label, chip); statusFilters.add(chip);
+        }
+        syncStatus();
+        Button reset = new Button("Reset filters", e -> {
+            selectedStatus = "All"; syncStatus(); search.clear(); filter.setValue(TravelStyleFilter.ALL);
+            sort.setValue(TripSortOption.NEWEST_FIRST); refresh();
+        });
+        reset.addClassName("ge-v2-reset"); statusFilters.add(reset);
         count.addClassName("ge-muted-text"); content.setWidthFull();
-        add(hero, stats, countdown, title, controls, count, content);
+        add(hero, stats, countdown, quick, title, statusFilters, controls, count, content);
+    }
+    private Div shortcut(String number, String label, String subtitle, Runnable action) {
+        Span index = new Span(number); index.addClassName("ge-v2-index");
+        Button button = new Button(label, e -> action.run()); button.addClassName("ge-v2-shortcut");
+        Paragraph note = new Paragraph(subtitle); note.addClassName("ge-v2-shortcut-note");
+        Div copy = new Div(button, note); copy.addClassName("ge-v2-shortcut-copy");
+        Div inner = new Div(index, copy); inner.addClassName("ge-v2-shortcut-inner"); return inner;
+    }
+    private void syncStatus() {
+        statusButtons.forEach((label, button) -> {
+            boolean active = label.equals(selectedStatus);
+            button.getElement().setAttribute("aria-pressed", Boolean.toString(active));
+            if (active) button.addClassName("ge-v2-chip-active"); else button.removeClassName("ge-v2-chip-active");
+        });
     }
     @Override public void beforeEnter(BeforeEnterEvent event) {
         try {
@@ -96,10 +141,15 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
                 countdown.add(label, new H2(org.delcom.ifs25048springboottravelplanner.adapter.presenter.CalendarPresenter.daysUntil(today, t.startDate()) + " hari lagi"), new Paragraph(t.destination() + " / " + presenter.formatDate(t.startDate())), new Button("Travel calendar", e -> UI.getCurrent().navigate(TravelCalendarView.class)));
             });
             List<Trip> list = trips.list(id, search.getValue(), filter.getValue(), sort.getValue());
-            count.setText(list.size()+" journeys shown"); content.removeAll();
+            if (!selectedStatus.equals("All")) {
+                list = list.stream().filter(t -> selectedStatus.equals(presenter.status(t, today))).toList();
+            }
+            count.setText(list.size() + (list.size() == 1 ? " journey shown" : " journeys shown")); content.removeAll();
             if (list.isEmpty()) {
                 Div empty = new Div(new H3("Your next adventure awaits"), new Paragraph("No matching journeys. Create a new trip or try a different filter."));
-                empty.addClassName("ge-empty"); content.add(empty);
+                empty.addClassName("ge-empty");
+                empty.add(primary("Plan a journey", () -> edit(null)));
+                content.add(empty);
             } else if (tableMode) showGrid(list);
             else {Div cards = new Div(); cards.addClassName("ge-journey-grid"); for (Trip t : list) cards.add(card(t)); content.add(cards);}
         } catch (DomainException e) {Notification.show(e.getMessage());}
@@ -119,6 +169,7 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
                 String url = images.cover(auth.requireUserId(),t.id());
                 if(url != null) {
                     Image photo = new Image(url,"Cover of "+t.destination()); photo.addClassName("ge-cover-image");
+                    photo.getElement().setAttribute("loading", "lazy");
                     banner.addComponentAsFirst(photo); banner.addClassName("ge-has-cover");
                     Button preview = new Button("View photo",e -> preview(t.id())); preview.addClassName("ge-cover-preview"); banner.add(preview);
                 }
@@ -177,9 +228,21 @@ public class TripView extends VerticalLayout implements BeforeEnterObserver {
                 catch(DomainException ex) { /* remaining details still available */ }
             }
             box.add(new Span(presenter.formatDateRange(t)+" / "+presenter.formatBudget(t.estimatedBudget())));
-            section(box,"Overview",t.summary()); section(box,"Itinerary",t.itinerary()); section(box,"Packing list",t.packingList()); section(box,"Travel tips",t.tips());
+            section(box,"Overview",t.summary()); timeline(box,t.itinerary()); section(box,"Packing list",t.packingList()); section(box,"Travel tips",t.tips());
             d.add(box); d.getFooter().add(new Button("Close",e -> d.close())); d.open();
         } catch (DomainException e) {Notification.show(e.getMessage());}
+    }
+    private void timeline(VerticalLayout box, String itinerary) {
+        box.add(new H3("Day-by-day itinerary"));
+        Div timeline = new Div(); timeline.addClassName("ge-v2-timeline");
+        // Preserve the user's wording and continuation lines; no AI call or data change.
+        String[] parts = itinerary.split("(?m)(?=^\\s*Hari\\s+\\d+\\s*:)");
+        for (String part : parts) {
+            if (part.isBlank()) continue;
+            Paragraph text = new Paragraph(part.strip()); text.addClassName("ge-v2-timeline-text");
+            Div item = new Div(text); item.addClassName("ge-v2-timeline-item"); timeline.add(item);
+        }
+        box.add(timeline);
     }
     private void section(VerticalLayout box,String title,String value) {
         Paragraph p = new Paragraph(value); p.getStyle().set("white-space","pre-wrap"); box.add(new H3(title),p);

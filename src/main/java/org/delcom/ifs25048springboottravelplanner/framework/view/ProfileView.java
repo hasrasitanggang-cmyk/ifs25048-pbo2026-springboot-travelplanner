@@ -23,7 +23,7 @@ import org.delcom.ifs25048springboottravelplanner.usecase.UserUseCase;
 
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("My profile | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class ProfileView extends VerticalLayout {
     private final AuthSession authSession;
     private final UserUseCase userUseCase;

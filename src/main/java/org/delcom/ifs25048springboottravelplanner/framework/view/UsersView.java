@@ -20,7 +20,7 @@ import java.util.Locale;
 
 @Route(value = "users", layout = MainLayout.class)
 @PageTitle("User directory | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthSession auth;
     private final UserUseCase users;

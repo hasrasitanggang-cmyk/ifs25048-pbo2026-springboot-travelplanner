@@ -1,0 +1,11 @@
+Green Explorer - final CI/CD setup
+Replace Jenkinsfile and sonar-project.properties. Keep the local .env private.
+Jenkins job properties: URL_PROGRESS, URL_REDEPLOY, WEBSITE_ID (Delcom Info).
+Jenkins Secret text credential: green-explorer-deploy-token (rotate exposed token first).
+SonarQube installation: SonarQube. Requires Docker Pipeline, Credentials Binding,
+JUnit, Warnings NG SARIF, SonarQube Scanner, Pipeline Utility Steps plugins.
+Pipeline requires Delcom Docker network cicd-network and controller cicd-jenkins.
+Package = tracked source at HEAD plus production JAR in target/ (Delcom P6 format).
+Review tracked files for secrets before pushing; public artifacts contain source.
+No bypass of quality gate or JaCoCo. A Trivy finding blocks deployment.
+Runtime Java 25 and persistent upload directory on Delcom need live verification.

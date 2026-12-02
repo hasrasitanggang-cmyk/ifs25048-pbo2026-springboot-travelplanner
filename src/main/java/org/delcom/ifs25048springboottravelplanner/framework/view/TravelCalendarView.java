@@ -21,7 +21,7 @@ import java.util.Locale;
 
 @Route(value = "calendar", layout = MainLayout.class)
 @PageTitle("Travel calendar | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class TravelCalendarView extends VerticalLayout implements BeforeEnterObserver {
     private static final ZoneId ZONE = ZoneId.of("Asia/Jakarta");
     private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("MMMM uuuu", Locale.forLanguageTag("id-ID"));

@@ -18,7 +18,7 @@ import java.util.List;
 
 @Route(value = "budget", layout = MainLayout.class)
 @PageTitle("Budget studio | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class BudgetView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthSession auth;
     private final TripUseCase trips;

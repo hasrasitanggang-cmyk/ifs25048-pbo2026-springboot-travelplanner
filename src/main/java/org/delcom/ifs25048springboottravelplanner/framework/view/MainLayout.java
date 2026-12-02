@@ -20,7 +20,7 @@ import org.delcom.ifs25048springboottravelplanner.domain.entity.User;
 import org.delcom.ifs25048springboottravelplanner.domain.exception.DomainException;
 import org.delcom.ifs25048springboottravelplanner.framework.auth.AuthSession;
 
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class MainLayout extends AppLayout implements BeforeEnterObserver {
     private final AuthSession authSession;
 

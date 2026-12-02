@@ -19,7 +19,7 @@ import java.util.*;
 
 @Route(value="packing",layout=MainLayout.class)
 @PageTitle("Packing checklist | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class PackingView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthSession auth;
     private final TripUseCase trips;

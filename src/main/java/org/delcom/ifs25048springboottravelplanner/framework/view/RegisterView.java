@@ -24,7 +24,7 @@ import org.delcom.ifs25048springboottravelplanner.usecase.AuthUseCase;
 
 @Route("register")
 @PageTitle("Create account | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
     private final AuthUseCase authUseCase;
     private final AuthSession authSession;

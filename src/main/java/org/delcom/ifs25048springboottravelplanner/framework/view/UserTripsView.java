@@ -24,7 +24,7 @@ import java.util.Objects;
 
 @Route(value = "user-trips", layout = MainLayout.class)
 @PageTitle("User journeys | Green Explorer")
-@StyleSheet("context://styles.css")
+@StyleSheet("context://green-explorer-motion-v3.css")
 public class UserTripsView extends VerticalLayout implements HasUrlParameter<Long> {
     private final AuthSession auth;
     private final UserUseCase users;
